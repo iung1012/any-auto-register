@@ -4,6 +4,8 @@ set -eu
 APP_DIR="/app"
 RUNTIME_DIR="${APP_RUNTIME_DIR:-/runtime}"
 
+mkdir -p /data/runtime /data/runtime/logs /data/runtime/smstome_used /data/_ext_targets
+ln -sfn /data/_ext_targets /_ext_targets
 mkdir -p "${RUNTIME_DIR}" "${RUNTIME_DIR}/logs" "${RUNTIME_DIR}/smstome_used"
 touch \
   "${RUNTIME_DIR}/account_manager.db" \
