@@ -23,7 +23,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PORT=8000 \
     APP_CONDA_ENV=docker \
     APP_RELOAD=0 \
-    APP_RUNTIME_DIR=/runtime \
+    APP_RUNTIME_DIR=/data/runtime \
     APP_ENABLE_SOLVER=1 \
     SOLVER_PORT=8889 \
     SOLVER_BIND_HOST=0.0.0.0 \
@@ -65,9 +65,11 @@ COPY --from=frontend-builder /app/static /app/static
 RUN apt-get update && apt-get install -y --no-install-recommends dos2unix git iproute2 procps \
     && dos2unix /app/docker/entrypoint.sh \
     && chmod +x /app/docker/entrypoint.sh \
-    && mkdir -p /runtime /runtime/logs /runtime/smstome_used /_ext_targets \
+    && mkdir -p /data/runtime /data/runtime/logs /data/runtime/smstome_used /data/_ext_targets \
     && rm -rf /var/lib/apt/lists/*
 
 EXPOSE 8000 8889
+
+RUN ln -sfn /data/_ext_targets /_ext_targets
 
 ENTRYPOINT ["/app/docker/entrypoint.sh"]
