@@ -2,6 +2,7 @@
 set -eu
 
 APP_DIR="/app"
+mkdir -p /data/runtime /data/runtime/logs /data/runtime/smstome_used /data/_ext_targets
 RUNTIME_DIR="${APP_RUNTIME_DIR:-/runtime}"
 
 mkdir -p /data/runtime /data/runtime/logs /data/runtime/smstome_used /data/_ext_targets

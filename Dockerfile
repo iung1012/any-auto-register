@@ -70,4 +70,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends dos2unix git ip
 
 EXPOSE 8000 8889
 
+RUN ln -sfn /data/_ext_targets /_ext_targets
+
 ENTRYPOINT ["/app/docker/entrypoint.sh"]
